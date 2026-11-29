@@ -10,7 +10,7 @@ An English, white-and-gold React course project with three core interactive feat
 4. When the ready message appears, open **http://localhost:4181**.
 5. Keep the terminal window open while using the application.
 
-Alternatively run `node scripts/serve.mjs` from the project directory. The supplied `dist/` is already built; no package installation is needed for this route. Do not double-click `dist/index.html`: JavaScript modules, routing and offline installation require an HTTP server.
+Alternatively run `node scripts/serve.mjs` from the project directory. If `dist/` is absent in a Git checkout, run npm ci and npm run build first. Do not double-click `dist/index.html`: JavaScript modules, routing and offline installation require an HTTP server.
 
 ## Develop and rebuild
 
@@ -42,7 +42,7 @@ There are **390 physical lines across all seven `.jsx` files**, including import
 
 | File | Responsibility |
 | --- | --- |
-| `src/main.jsx` | `createRoot`, rendering, `StrictMode`, `BrowserRouter` |
+| `src/main.jsx` | `createRoot`, rendering, `StrictMode`, `HashRouter` |
 | `src/App.jsx` | shell, navigation, routes, reusable Panel, `children`, fragment |
 | `src/BudgetContext.jsx` | shared state using `useReducer`, Provider, `useContext`, persistence effect |
 | `src/Dashboard.jsx` | current month and selection, budget form, cards, progress, `useMemo`, `useCallback` |
@@ -71,12 +71,12 @@ JavaScript foundations from the lessons (functions, arrow functions, const/let, 
 
 The package is **PWA-ready**, not an App Store binary. It has not been installed or tested on your physical iPhone in this session.
 
-1. Publish the **contents of `dist/`** at the root of an HTTPS static website. Do not upload `node_modules/`. Hosting must return `index.html` for SPA navigation such as `/about`; `_redirects` is provided for compatible hosts. On other hosts configure the equivalent fallback.
+1. Publish the **contents of `dist/`** at the root of an HTTPS static website. Do not upload `node_modules/`. Hash routing keeps navigation such as `/#/about` on the static entry page; no server-side fallback is required. Relative build assets support subdirectory hosting.
 2. Open that HTTPS address in iPhone Safari.
 3. Choose **Share → Add to Home Screen**; enable **Open as Web App** if offered, then Add.
 4. Launch the Home Screen app online once. Allow its initial cache installation to complete, then verify in airplane mode that it opens and records expenses.
 
-`localhost` on a phone means the phone itself. A laptop's ordinary LAN HTTP URL is suitable for basic visual checks but not a substitute for HTTPS PWA deployment. The ZIP by itself does not install an app on iPhone. This delivery does not include a published HTTPS URL.
+`localhost` on a phone means the phone itself. A laptop's ordinary LAN HTTP URL is suitable for basic visual checks but not a substitute for HTTPS PWA deployment. The ZIP by itself does not install an app on iPhone. The GitHub Pages deployment URL is https://karimzade.github.io/aurea-budget-planner/ after successful publication.
 
 ## Data and privacy
 
@@ -90,4 +90,4 @@ Automated checks cover exact currency conversion, invalid amounts, leap years, M
 
 For React Developer Tools: open Components, inspect `Dashboard`, `Calendar` and `Expenses`, inspect Props and state, and optionally record an interaction in Profiler. In development, StrictMode can invoke initializers/reducers and effect setup more than once; these functions must remain pure and persistence is idempotent.
 
-See `PRESENTATION-FA.md` for a Persian explanation and a ten-minute demo outline. Confirm the topic with the lecturer, understand and adapt the source yourself, and follow the course's rules about independent work and assistance. The technical files cannot substitute for your own explanation in the question round.
+For week 4, see the English one-page specification and five-minute recording guide linked from the root README. Confirm the topic with the lecturer, understand and adapt the source yourself, and follow the course's rules about independent work and assistance. The technical files cannot substitute for your own explanation in the question round.
